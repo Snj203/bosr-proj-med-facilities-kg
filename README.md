@@ -1,0 +1,1 @@
+# bosr-proj-med-facilities-kg
