@@ -1,0 +1,21 @@
+type,rank,settlement,district,oblast,people (est.),now: min to nearest hospital,people newly within 60 min,cumulative,now: min to nearest primary care,people newly within 30 min
+Hospital,1,Kazarman,Toguz-Toro,Jalal-Abad,11480.0,93.0,28290.0,28290.0,,
+Hospital,2,Kanış-Kıya,Chatkal,Jalal-Abad,3780.0,152.0,16460.0,44750.0,,
+Hospital,3,Zhar-Tash,Toktogul,Jalal-Abad,1590.0,68.0,16170.0,60920.0,,
+Hospital,4,Çarbak,Bazar-Korgon,Jalal-Abad,6350.0,46.0,9130.0,70040.0,,
+Hospital,5,Sary-Mogol,Alai,Osh,1470.0,89.0,8140.0,78190.0,,
+Hospital,6,Amanbaev,Kara-Buura,Talas,6920.0,40.0,7020.0,85210.0,,
+Hospital,7,Ravat,Batken,Batken,1450.0,55.0,5520.0,90720.0,,
+Hospital,8,Suusamyr,Jaiyl,Chui,1740.0,79.0,4960.0,95680.0,,
+Hospital,9,Kaying-Talaa,Kara-Kulja,Osh,270.0,116.0,4610.0,100290.0,,
+Hospital,10,Ak-Sai,Aksy,Jalal-Abad,1440.0,87.0,3720.0,104010.0,,
+Primary care,1,Kyzyl-Adyr,Kara-Buura,Talas,14730.0,,,73020.0,53.0,73020.0
+Primary care,2,Internatsional,Leilek,Batken,7720.0,,,129320.0,40.0,56300.0
+Primary care,3,Kok-Dzhar,Kochokor,Naryn,2800.0,,,183870.0,62.0,54560.0
+Primary care,4,Kara-Suu,Ak-Bashy,Naryn,3900.0,,,225850.0,49.0,41970.0
+Primary care,5,Çkalov,Bazar-Korgon,Jalal-Abad,1430.0,,,261000.0,35.0,35150.0
+Primary care,6,Zhazy-Kechuu,Toktogul,Jalal-Abad,3900.0,,,295290.0,58.0,34290.0
+Primary care,7,Jar Bashi,Chon-Alai,Osh,3040.0,,,323220.0,98.0,27930.0
+Primary care,8,Amanbaev,Kara-Buura,Talas,6920.0,,,351000.0,88.0,27780.0
+Primary care,9,Şekaftar,Chatkal,Jalal-Abad,4450.0,,,378260.0,60.0,27260.0
+Primary care,10,Aral,Toguz-Toro,Jalal-Abad,790.0,,,404710.0,94.0,26450.0

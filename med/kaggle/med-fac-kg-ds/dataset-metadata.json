@@ -1,0 +1,7 @@
+{
+  "title": "Kyrgyzstan Healthcare Access: Open Input Data",
+  "id": "sanjarmbv/med-fac-kg-ds",
+  "subtitle": "Roads, settlements, population, elevation and boundaries for travel-time analysis",
+  "description": "See README.md in the data folder: files, sources, licences and required credits. Contains OpenStreetMap-derived data (c) OpenStreetMap contributors, ODbL; WorldPop CC BY 4.0; UN OCHA COD-AB CC BY-IGO; USGS GMTED2010 and Natural Earth (public domain).",
+  "licenses": [{ "name": "ODbL-1.0" }]
+}

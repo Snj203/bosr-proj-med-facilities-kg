@@ -1,0 +1,76 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1d2329;
+  --muted: #5b6570;
+  --line: #dde2e7;
+  --accent: #1f6feb;
+  --accent-fg: #ffffff;
+  --panel-w: 360px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161b21; --fg: #e6e9ec; --muted: #9aa5b1; --line: #2d353e; --accent: #4c8ef7; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg); background: var(--bg); }
+#map { position: absolute; inset: 0 var(--panel-w) 0 0; }
+#panel { position: absolute; top: 0; right: 0; bottom: 0; width: var(--panel-w); background: var(--bg);
+  border-left: 1px solid var(--line); overflow-y: auto; z-index: 1000; }
+#panel-body { padding: 14px 16px 24px; }
+#panel-toggle { display: none; }
+h1 { font-size: 18px; margin: 0 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
+h3 { font-size: 12px; color: var(--muted); margin: 10px 0 6px; font-weight: 600; }
+.lead { margin: 0 0 12px; color: var(--muted); }
+section { padding: 12px 0; border-top: 1px solid var(--line); }
+section label { display: block; margin: 3px 0; cursor: pointer; }
+.seg label { display: block; }
+select, button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 8px; }
+select { width: 100%; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.active { outline: 3px solid #f2b705; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row select { flex: 1; }
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+.slider { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.slider input { flex: 1; }
+#legend { margin-top: 8px; font-size: 12px; }
+#legend .item { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+#legend .sw { width: 18px; height: 12px; border: 1px solid rgba(0,0,0,.25); border-radius: 2px; flex: none; }
+#legend .title { font-weight: 600; margin-bottom: 4px; }
+#placed { list-style: none; padding: 0; margin: 8px 0; }
+#placed li { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 6px; margin: 4px 0; font-size: 13px; }
+#placed li button { padding: 0 6px; border: none; color: var(--muted); }
+#place-actions { display: none; }
+table.stats { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.stats th, table.stats td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+table.stats th:first-child, table.stats td:first-child { text-align: left; }
+.gain { color: #1a9850; font-weight: 600; }
+#district-gains { margin-top: 8px; font-size: 12.5px; }
+.about p { font-size: 12px; color: var(--muted); }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.85);
+  font-size: 18px; z-index: 2000; color: #1d2329; }
+.kg-grid { image-rendering: pixelated; image-rendering: crisp-edges; }
+.site-icon { font-size: 22px; line-height: 22px; text-align: center; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.site-icon span { position: absolute; left: 16px; font: 700 11px system-ui; color: #111;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.site-icon .lab-h { top: -8px; }
+.site-icon .lab-p { top: 12px; }
+.placed-icon { font-size: 26px; line-height: 26px; text-align: center; color: #f2b705; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.leaflet-container { cursor: grab; }
+.placing .leaflet-container { cursor: crosshair; }
+.popup h4 { margin: 0 0 4px; font-size: 14px; }
+.popup table { border-collapse: collapse; font-size: 12px; }
+.popup td { padding: 1px 6px 1px 0; }
+.popup button { margin-top: 6px; }
+@media (max-width: 760px) {
+  :root { --panel-w: 100vw; }
+  #map { inset: 0; }
+  #panel { top: auto; height: 55vh; border-left: none; border-top: 1px solid var(--line); }
+  #panel.collapsed { height: 44px; overflow: hidden; }
+  #panel-toggle { display: block; position: sticky; top: 0; width: 100%; border-radius: 0; border: none;
+    border-bottom: 1px solid var(--line); }
+}

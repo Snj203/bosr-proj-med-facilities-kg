@@ -1,0 +1,7 @@
+type,new sites,"within standard, %",people beyond the standard,people > 2 h,mean min,Gini of travel time
+Hospital,0,97.43,185300.0,40800.0,12.6,0.643
+Hospital,5,98.51,107100.0,21600.0,11.5,0.623
+Hospital,10,98.87,81300.0,19400.0,11.2,0.617
+Primary care,0,86.13,999500.0,53700.0,13.9,0.691
+Primary care,5,89.75,738500.0,51300.0,12.1,0.678
+Primary care,10,91.75,594800.0,38000.0,10.8,0.658
