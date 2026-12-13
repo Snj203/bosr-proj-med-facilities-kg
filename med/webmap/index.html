@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Access in Kyrgyzstan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23d62728%27/%3E%3Cpath d=%27M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="panel">
+  <button id="panel-toggle" title="Show / hide the panel">☰</button>
+  <div id="panel-body">
+    <h1>Healthcare access in Kyrgyzstan</h1>
+    <p class="lead">Travel time to medical facilities over real roads and terrain. Place a new facility on the
+      map and see who gains access.</p>
+
+    <section>
+      <h2>Travel mode</h2>
+      <div class="seg" id="mode">
+        <label><input type="radio" name="mode" value="summer" checked> Driving, summer</label>
+        <label><input type="radio" name="mode" value="winter"> Driving, winter</label>
+        <label><input type="radio" name="mode" value="line"> Straight line</label>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+    </section>
+
+    <section>
+      <h2>Map shows</h2>
+      <select id="view">
+        <option value="time:hospital">Travel time to the nearest hospital</option>
+        <option value="time:primary">Travel time to the nearest primary care</option>
+        <option value="time:any">Travel time to the nearest facility of any type</option>
+        <option value="access">Weighted access (size and crowding count)</option>
+        <option value="change">Time saved by the facilities you placed</option>
+        <option value="pop">Population density</option>
+        <option value="districts:weighted access, % of avg">Districts: weighted access</option>
+        <option value="districts:hospital ≤1 h, %">Districts: people within 1 h of a hospital</option>
+        <option value="districts:primary ≤30 min, %">Districts: people within 30 min of primary care</option>
+        <option value="districts:rank">Districts: overall rank (report cards)</option>
+      </select>
+      <div id="legend"></div>
+      <label class="slider">Layer opacity <input type="range" id="opacity" min="0.2" max="1" step="0.05" value="0.75"></label>
+    </section>
+
+    <section>
+      <h2>Place a facility</h2>
+      <div class="row">
+        <select id="place-type"></select>
+        <button id="place-btn" class="primary">Click the map to place</button>
+      </div>
+      <p class="hint">Times and statistics are recomputed in your browser for the current travel mode.</p>
+      <ul id="placed"></ul>
+      <div class="row" id="place-actions">
+        <button id="undo-btn">Undo last</button>
+        <button id="reset-btn">Remove all</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who has access <span id="stats-mode"></span></h2>
+      <div id="stats"></div>
+      <div id="district-gains"></div>
+      <p class="hint" id="timing"></p>
+    </section>
+
+    <section>
+      <h2>Layers</h2>
+      <label><input type="checkbox" id="lyr-fac" checked> Facilities (colour = type, size = weight)</label>
+      <label><input type="checkbox" id="lyr-sites" checked> Suggested new sites (notebook section 10)</label>
+      <label><input type="checkbox" id="lyr-cases"> Case studies (section 8–9)</label>
+      <label><input type="checkbox" id="lyr-adm2" checked> District borders</label>
+      <label><input type="checkbox" id="lyr-adm3"> Aiyl aimak borders (zoom in)</label>
+      <label><input type="checkbox" id="lyr-roads"> Main roads</label>
+      <h3>Background</h3>
+      <div class="seg" id="basemap">
+        <label><input type="radio" name="base" value="topo" checked> Terrain (Esri)</label>
+        <label><input type="radio" name="base" value="gray"> Light gray (Esri)</label>
+        <label><input type="radio" name="base" value="relief"> Relief (works offline)</label>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>Model: each ~1 km cell has a crossing speed from its fastest road (by class and surface) or, without a
+        road, walking speed from slope; lakes and other countries are impassable. Winter: unpaved roads above
+        2,500 m closed, paved ones at half speed. Weighted access: enhanced two-step floating catchment
+        (60 min, type weights hospital 10, clinic 4, doctor/lab 2, dentist and pharmacy 1).
+        Full method and limitations: notebook <code>kg_health_access.ipynb</code>.</p>
+      <p id="meta"></p>
+    </section>
+  </div>
+</aside>
+
+<div id="loading">Loading data…</div>
+
+<script src="lib/leaflet.js"></script>
+<script src="data/kg_grids.js"></script>
+<script src="data/kg_vectors.js"></script>
+<script src="data/kg_relief.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

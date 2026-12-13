@@ -1,0 +1,15 @@
+question,finding,value
+Data,Facilities used (of them hospitals),"1,471 (185)"
+Model check,Median error against the OSRM road router (30 trips),11% (correlation 0.98)
+Q1,Bishkek + Chui: share of facilities vs share of people,56% vs 32%
+Q2,Median drive to the nearest hospital,5 min
+Q2,People within 1 h / 2 h of a hospital,97.4% / 99.4%
+Q3,People more than 1 h / 2 h from a hospital,"185,262 / 40,818"
+Q3,People more than 30 min from primary care,"999,528"
+Q5,"More than 1 h from a hospital: homes below 1,000 m vs 2,000–3,000 m",0% vs 15%
+Q4,People with less than half the average weighted access,"1,395,118 (19%)"
+Q4,Worst five districts (report cards),"Aksy, Chon-Alai, Chatkal, Kara-Buura, Toguz-Toro"
+Q6,Settlements whose straight-line-nearest hospital is not the fastest,"429 (~1,223,098 people)"
+Q7,Winter: people whose hospital trip grows by 1 hour or more,"35,295"
+Q8,10 new hospitals: people more than 1 h away,"185,300 -> 81,300"
+Q8,10 new primary-care sites: people more than 30 min away,"999,500 -> 594,800"

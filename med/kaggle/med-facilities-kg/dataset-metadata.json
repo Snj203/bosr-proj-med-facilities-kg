@@ -1,0 +1,7 @@
+{
+  "title": "Kyrgyzstan Health Facilities (OSM Healthsites)",
+  "id": "sanjarmbv/med-facilities-kg",
+  "subtitle": "1,526 hospitals, clinics, doctors and pharmacies from OpenStreetMap via HDX",
+  "description": "See README.md: source Kyrgyzstan Healthsites (Open Healthsite Consulting, HDX); (c) OpenStreetMap contributors, ODbL 1.0.",
+  "licenses": [{ "name": "ODbL-1.0" }]
+}

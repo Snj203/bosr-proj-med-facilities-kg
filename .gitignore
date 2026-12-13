@@ -1,0 +1,8 @@
+# Input data lives on Kaggle (sanjarmbv/med-fac-kg-ds); only its README is kept here
+med/data/*
+!med/data/README.md
+med/data.rar
+med/data_src/
+med/outputs/webmap_data.zip
+.ipynb_checkpoints/
+__pycache__/

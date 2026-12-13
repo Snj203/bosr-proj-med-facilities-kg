@@ -1,0 +1,488 @@
+% ---------------------------------------------------------------
+% Journal manuscript: Mapping Healthcare Accessibility in Kyrgyzstan.
+% Style follows the Ala-Too thesis-proposal sample (Palatino, dark-red
+% links); structure follows a research-journal article.
+% Compile with pdfLaTeX + BibTeX.
+% ---------------------------------------------------------------
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm]{geometry}
+\linespread{1.08}
+
+\usepackage{xcolor}
+\definecolor{ala}{RGB}{128,0,0}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{amsmath}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,position=top}
+\captionsetup[figure]{position=bottom}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+% Set \sectionnewpagetrue to start every main section on a new page (Ala-Too thesis style).
+\newif\ifsectionnewpage
+\sectionnewpagefalse
+\ifsectionnewpage\newcommand{\sectionbreak}{\clearpage}\fi
+\titleformat{\section}[block]{\normalfont\Large\bfseries}{\color{ala}\thesection\quad}{0pt}{}[\vspace{3pt}{\color{ala}\titlerule[0.9pt]}]
+\titlespacing*{\section}{0pt}{18pt}{14pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\color{ala}\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\usepackage[authoryear,round]{natbib}
+\setlength{\bibsep}{3pt}
+\usepackage[colorlinks=true,linkcolor=ala,citecolor=ala,urlcolor=ala]{hyperref}
+
+% Items the authors still have to fill in are shown in red.
+% Before submission make sure none is left, then: \renewcommand{\todo}[1]{}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\newcommand{\thesistitle}{Mapping Healthcare Accessibility in Kyrgyzstan: Travel Time to Hospitals by Oblast and Recommended Sites for New Facilities}
+\hypersetup{pdftitle={\thesistitle},pdfauthor={Nursultan Akbekov, Sanzhar Minbaev, Mekia Shigute Gaso}}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\begin{document}
+
+% ------------------------- title page -------------------------
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3.2cm}
+{\small\scshape\color{ala} Research article}\\[18pt]
+{\color{ala}\rule{0.6\textwidth}{0.9pt}}\\[22pt]
+{\huge\bfseries \thesistitle\par}
+\vspace{22pt}
+{\color{ala}\rule{0.6\textwidth}{0.9pt}}\\[28pt]
+{\Large Nursultan Akbekov\quad Sanzhar Minbaev\quad Mekia Shigute Gaso}\\[16pt]
+{\normalsize Computer Science Department,\\ Ala-Too International University, Bishkek, Kyrgyzstan}\\[8pt]
+{\small Supervisor and corresponding author: Dr.\ Mekia Shigute Gaso, \todo{e-mail}}\\[40pt]
+{\small\textbf{Keywords:} healthcare accessibility; travel time; GIS; hospital siting; E2SFCA; oblast analysis; Kyrgyzstan}\\[30pt]
+{\small Manuscript submitted for review\\ December 2026}
+\end{center}
+\clearpage
+\pagestyle{fancy}
+\setcounter{page}{2}
+
+\section*{Abstract}
+\noindent\textbf{Background.} Kyrgyzstan is a mountainous country, and national reviews report uneven geographic distribution of health facilities and limited access in remote areas, but settlement-level evidence on how long people need to reach a hospital is missing.
+\textbf{Aim.} To assess geographic accessibility of hospital care in each oblast and to identify priority sites for new facilities.
+\textbf{Methods.} We built a least-cost travel-time model over roads and terrain (summer driving, winter driving, straight line) from OpenStreetMap-derived facility, road and settlement data and WorldPop 2025 population ($\approx$7.2 million people). The model runs on a 500~m grid and is exported to a coarser $\approx$1~km grid for an interactive web map, which we used to analyse the seven oblasts and the cities of Bishkek and Osh under one protocol. Candidate hospital and primary-care sites were chosen by greedy maximal coverage. The model was checked against the OSRM road router and tested for sensitivity to speeds, weights, catchments and the snow line.
+\textbf{Results.} On the 500~m grid 97.4\,\% of the population lives within 60 minutes of a hospital; 185\,300 people live farther and 40\,800 more than 120 minutes away. The web-map grid is more optimistic (98.2\,\%; $\approx$127\,600 and $\approx$28\,200 people), but both grids place the long tail in the same valleys: Jalal-Abad oblast holds 60--67\,\% of the people beyond 120 minutes, mostly in Chatkal, Toguz-Toro and Toktogul. Winter changes 60-minute coverage by at most 0.4 percentage points in any oblast (up to 5 points in single districts such as Chon-Alai), but on the web-map grid it raises the number of people beyond 180 minutes from about 6\,300 to about 32\,000. Model times agree with OSRM (correlation 0.98, median error 11\,\%). Ten new hospitals would cut the number of people beyond 60 minutes by 56\,\%. The first two picks, Kazarman and Kanysh-Kiya, are district centres whose existing hospitals are missing from the open facility data; we kept this gap as an illustration of its effect, and the other eight sites alone would still bring at least 59\,000 people within an hour.
+\textbf{Conclusion.} Averages hide pockets of severe, winter-sensitive isolation. Planning should rely on travel-time surfaces, target a handful of remote valleys, combine a few well-placed hospitals with primary-care densification, and start by checking the facility data where the model points.
+
+% ------------------------- 1 Introduction -------------------------
+\section{Introduction}
+Whether a person can get hospital care in time depends not only on whether a hospital exists, but on how long the journey takes. Access to health care has several dimensions, including availability, affordability and acceptability, but the first condition is accessibility in the geographic sense: the relation between where people live and where services are located \citep{penchansky1981}. In a mountainous country this relation is far from simple. Kyrgyzstan is crossed by high ranges, most health facilities are in the valleys and around the large cities, and a village that is close to a hospital on the map may be hours away by road, especially when mountain roads are slow or closed in winter.
+
+National reviews describe the consequences. The Health System Review of Kyrgyzstan documents the geographic distribution of facilities, the uneven distribution of the health workforce and limited access in remote areas \citep{hsr2022}, and a scoping review of health services delivery highlights rural shortages and distance-related barriers \citep{scoping2018}. These sources describe the problem in words and national totals; they do not show, for each part of the country, how many people are far from a hospital and how far.
+
+We built a Python notebook (\texttt{kg\_health\_access.ipynb}) and an interactive web map, \emph{Healthcare access in Kyrgyzstan} (Figure~\ref{fig:prototype}), that measure access as travel time over real roads and terrain. The map shows hospitals and other medical facilities, colours the territory by travel time to the nearest hospital (from under 15 to over 180 minutes), and lets the user switch between summer driving, winter driving and straight-line distance. A user can also place a new facility and see who would gain access; times and statistics are recomputed in the browser. In this paper we describe the model, check it, and use it for a systematic analysis of every oblast.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/prototype.png}
+\caption{The web map: travel time to the nearest hospital on the $\approx$1~km web-map grid, with travel-mode selector, legend, suggested sites (H1--H10, P1--P10) and the facility placement tool.}
+\label{fig:prototype}
+\end{figure}
+
+\paragraph{Research questions.}
+\begin{description}[leftmargin=1.4cm,labelwidth=1.2cm,style=nextline]
+\item[RQ1] What is the travel time to the nearest hospital for the population of each oblast, and how does it differ between oblasts?
+\item[RQ2] How many people, and which areas, are beyond 60 and 120 minutes of a hospital (and 30 minutes of primary care) in each oblast?
+\item[RQ3] How much do results change between summer driving, winter driving and straight-line distance?
+\item[RQ4] Which sites for new facilities would give the largest gain in coverage in each oblast and in the country?
+\item[RQ5] How well does the model agree with an independent road router, and how sensitive are the results to its assumptions?
+\end{description}
+
+\paragraph{Contribution.} The paper provides (i) a country-wide, seasonal, settlement-level assessment of hospital accessibility, in contrast to earlier spatial work in Kyrgyzstan that concerns a single city; (ii) a comparable analysis for every oblast under one protocol; (iii) a ranking of candidate sites for new hospitals and primary-care facilities, together with an example of how gaps in open facility data show up in such a ranking; (iv) a validation and sensitivity analysis of the model; and (v) an open tool and notebook that others can reuse.
+
+% ------------------------- 2 Related work -------------------------
+\section{Related Work}\label{sec:related}
+We first summarise the concepts and methods the study builds on and then compare it with the four Kyrgyzstan-specific sources closest to the problem. Each of these covers one part of it: spatial optimisation in a city, the national system context, the evidence on rural access, and the facility data.
+
+\subsection{Concepts and methods}
+\citet{penchansky1981} described access as the fit between patients and the health system along several dimensions; accessibility, the relation between the location of services and of patients, is the one measured here. The travel-time approach follows the global healthcare-access maps of \citet{weiss2020}: every cell of a grid gets a crossing speed, and travel time is the cheapest path from the facilities. The same cost-distance logic underlies the global friction surface of \citet{weiss2018}, continental analyses of emergency hospital access such as that of \citet{ouma2018}, and the AccessMod tool used by ministries of health for national planning \citep{ray2008}. Studies of this kind commonly report the share of people within one hour of a hospital, and the Lancet Commission on Global Surgery proposed two hours as the standard for timely access to essential surgery \citep{meara2015}; we report both thresholds.
+
+Two families of methods are used for planning: location-allocation models and floating-catchment indices. The $p$-median model \citep{hakimi1964} chooses the locations of $p$ facilities that minimise demand-weighted travel distance, and the maximal covering model \citep{church1974} chooses locations that cover the largest population within a given time. The two-step floating catchment area method \citep{luo2003} and its enhanced version \citep{luo2009} share each facility's capacity among the people in its catchment, so that crowding is counted; later variants use a continuous Gaussian distance decay \citep{dai2010}. The results of all these methods depend on the input data: the completeness of OpenStreetMap varies from place to place \citep{haklay2010}, and different gridded population products can change access estimates noticeably \citep{hierink2022}. A study in Kyrgyzstan therefore has to state its data and its limitations.
+
+\subsection{Existing studies in Kyrgyzstan}
+\citet{teshebaeva2016} used GIS and a $p$-median approach to simulate possible locations of public health facilities in Osh city. It is the closest methodological precedent, but it concerns one city, and its distance-based objective does not by itself address terrain, travel mode, capacity or equity. The Health System Review \citep{hsr2022} is authoritative on the national context, but is not a GIS study and does not calculate route-based access. The scoping review \citep{scoping2018} motivates the importance of spatial access, but does not measure it, and its evidence is heterogeneous and partly dated. Finally, the dataset of facility locations \citep{facilitydata2025} compiles two official lists, with 148 entries from the Mandatory Health Insurance Fund (2023) and 759 from the National Statistical Committee (2024), as described in the dataset record; it is a possible input for mapping, but is not an analysis, and its coordinates, duplicates, facility types and status need validation.
+
+\subsection{Comparison and research gap}
+Table~\ref{tab:comparison} summarises the comparison.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\caption{Comparison of the closest related sources with this study.}\label{tab:comparison}\\
+\toprule
+\textbf{Source} & \textbf{Coverage and type} & \textbf{Pros} & \textbf{Cons} & \textbf{What this study adds}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Source} & \textbf{Coverage and type} & \textbf{Pros} & \textbf{Cons} & \textbf{What this study adds}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\citet{teshebaeva2016} & Osh city; GIS, $p$-median & Local precedent for location-allocation & One city; distance-based; no seasons or equity & Whole country, terrain, seasons\\
+\citet{hsr2022} & Country; policy review & Authoritative context; documents disparities & No settlement-level access measures & Settlement-level travel times\\
+\citet{scoping2018} & Country; evidence review & Documents rural and distance barriers & No spatial measurement; dated evidence & Quantifies the barriers\\
+\citet{facilitydata2025} & Country; facility lists & Official, countrywide points & Not an analysis; needs validation & Kept as a reference; the map uses an OSM-derived layer\\
+\midrule
+\textbf{This study} & Country, by oblast; web map, network analysis & Seasonal modes; population-weighted; validated; site selection; open and interactive & Geographic access only; modelled, not observed, times; depends on data completeness & --\\
+\end{longtable}
+\endgroup
+
+It was known that rural and mountain access is uneven and distance is a barrier \citep{hsr2022,scoping2018}, that location-allocation can be applied in a Kyrgyz city \citep{teshebaeva2016}, and that national facility lists exist \citep{facilitydata2025}. It was not known how many people in each oblast are beyond a given travel time from a hospital, how winter changes this, how the oblasts compare, and which new site would help most in each. This study addresses that gap; it builds on earlier work and does not claim that no prior research exists.
+
+% ------------------------- 3 Methods -------------------------
+\section{Data and Methods}\label{sec:methods}
+
+\subsection{Study area}
+Kyrgyzstan covers about 200\,000~km$^2$ of the Tien Shan and Pamir-Alai mountains. In the elevation model used here the median elevation of the land is 2\,726~m and 42\,\% of the territory lies above 3\,000~m. The country has about 7.2 million inhabitants (WorldPop 2025) in seven oblasts (Batken, Chui, Issyk-Kul, Jalal-Abad, Naryn, Osh and Talas) and two cities of republican significance, Bishkek and Osh, which are reported here as separate units. Most people live in the Chui valley, the Fergana basin and around Lake Issyk-Kul; the high interior is sparsely settled and is reached by few roads, some of which cross passes above 3\,000~m.
+
+\subsection{Conceptual framework}
+Access is defined as geographic accessibility: the time a person needs to travel from the place of residence to the nearest facility of a given kind. The framework has four linked parts: \emph{demand} (where people live, from gridded population); \emph{supply} (where facilities are, with a fixed weight per facility type); \emph{impedance} (road network, slope, season and travel mode); and \emph{outcome} (travel time to the nearest facility, the share of the population within set thresholds, a weighted access index, and differences between oblasts). Staffing, equipment, cost and quality are outside this framework and are treated as limitations.
+
+\subsection{Data}\label{sec:data}
+The study uses open data (Table~\ref{tab:data}). Facility locations come from the OSM-derived Kyrgyzstan Healthsites layer \citep{healthsites}, the primary facility layer of the notebook and the map. The compilation of official facility lists \citep{facilitydata2025} is a separate dataset that was not used as a model input; it is the natural source for a systematic check of the OSM layer in future work. The 2014 Ministry of Health layer on the Humanitarian Data Exchange \citep{moh2014} is historical only. Official statistics of the National Statistical Committee (beds, doctors) serve only as context and were never model inputs.
+
+\begin{table}[ht]
+\centering\small
+\caption{Input data. All layers are open; HDX is the Humanitarian Data Exchange.}
+\label{tab:data}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{7.5cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{Data} & \textbf{Source} & \textbf{Use}\\
+\midrule
+Health facilities & Kyrgyzstan Healthsites, HDX: OSM-derived points with name, type and coordinates \citep{healthsites} & Supply points (primary layer)\\
+Roads & HOT OpenStreetMap roads export, HDX, GeoPackage, about 153\,000 segments, snapshot of 3 November 2026 \citep{hotroads,osm} & Fastest-route travel time\\
+Populated places & HOT OpenStreetMap populated places export, HDX, about 8\,200 places \citep{hotplaces} & Names, case studies, candidate sites\\
+Population & WorldPop R2025A, 2025 constrained estimate, 100~m \citep{worldpop,stevens2015} & Demand, summed into 500~m cells\\
+Elevation & USGS GMTED2010, 7.5 arc-second ($\approx$225~m) mean \citep{danielson2011} & Slope; off-road walking speed\\
+Boundaries & UN OCHA COD-AB, administrative levels 0--3 \citep{ocha} & Oblast and district reporting\\
+Water mask & Natural Earth 10~m lakes \citep{naturalearth} & Lakes impassable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Facility preparation.} Building outlines become their centre points; facilities outside the border are dropped, so no cross-border care is assumed; the same facility mapped twice (same name, less than 50~m apart) is kept once. Objects tagged as hospitals that are not hospitals are corrected by their name: polyclinics and family-medicine centres become primary care, dental units become dentists, morgues are dropped, and a ``hospital'' without a hospital word in its name within 300~m of a real hospital is treated as one of its departments. The result is 185 hospitals, 540 primary-care facilities (clinics and doctors or laboratories) and 1\,471 facilities of any type. The data contain no capacity information (beds, doctors and nurses are empty for every facility), so size enters only through a fixed weight per type: hospital 10, clinic 4, doctor or laboratory 2, dentist 1, pharmacy 1 and other 1.
+
+\paragraph{Known gaps in the facility layer.} The open layer is incomplete. Four rural districts have no hospital in it at all: Toguz-Toro, Jeti-Oguz, Bakai-Ata and Manas. In reality the district centre of Toguz-Toro, Kazarman, has a hospital, and so does Kanysh-Kiya, the centre of Chatkal district, whose hospital is also missing from the layer \todo{authors: confirm the district hospitals of Jeti-Oguz, Bakai-Ata and Manas and, if possible, cite a source}. We did not add these facilities by hand. All results use the open data as published, and the missing hospitals are kept deliberately as an illustration of how a gap in facility data appears in an accessibility analysis and in site selection (Section~\ref{sec:sites}).
+
+\subsection{Travel-time model}\label{sec:model}
+The notebook computes on a 500~m grid in an equal-area projection centred on Kyrgyzstan; this is the reference model. Each cell gets a crossing speed:
+\begin{itemize}
+\item \emph{Cell with a road:} the speed of the fastest road in the cell, by class (motorway 90, trunk 70, primary 60, secondary 50, tertiary 40, unclassified 30, residential and living street 20, service and track 15 km/h), multiplied by 0.6 for unpaved roads. Where the surface tag is missing, unclassified roads and tracks count as unpaved; the tag is present for only about 23\,\% of road segments.
+\item \emph{Cell without a road:} walking speed from the slope angle $\theta$ by Tobler's hiking function \citep{tobler1993}, $v=6\exp\bigl(-3.5\,\lvert\tan\theta+0.05\rvert\bigr)$~km/h, about 5~km/h on flat land.
+\item \emph{Above 3\,000~m:} speed multiplied by 0.8.
+\item \emph{Lakes and areas outside Kyrgyzstan:} impassable, except roads on causeways and bridges.
+\end{itemize}
+Travel time is the least-cost path over these speeds with moves to the eight neighbours (diagonal steps cost $\sqrt{2}$ more), computed with Dijkstra's algorithm \citep{dijkstra1959}; the same algorithm runs in the browser when a user places a new facility, so the changes are consistent with the baseline numbers. The \emph{winter scenario} applies to every cell above a snow line of 2\,500~m: unpaved roads are closed (the cell can only be crossed on foot), paved roads stay open at half speed, and off-road movement is slowed to 30\,\%. It is a scenario, not observed closures. In the \emph{straight-line} mode the distance is measured in kilometres, not minutes, so it cannot be compared directly with time thresholds. Travel time is computed for three facility groups: hospitals, primary care and any facility.
+
+\paragraph{Web-map grid.} For the web map the model is exported to a coarser grid of 1\,300~m Web Mercator cells (0.95--1.01~km on the ground at Kyrgyz latitudes, ``$\approx$1~km'' below). Each web-map cell takes the highest speed of the 500~m cells inside it, so a road that passes through part of a cell speeds up the whole cell. The web-map grid is therefore optimistic: nationally it puts 98.2\,\% of people within 60 minutes of a hospital, against 97.4\,\% on the 500~m grid (Table~\ref{tab:grids}). Times on the web-map grid are stored as whole minutes and capped at 254 minutes, so the map shows longer trips as ``more than 254 minutes''; the notebook keeps uncapped times. We use the 500~m grid for national figures, the weighted index, sensitivity analysis and site selection, and the web-map grid for the oblast comparison in summer and winter (Section~\ref{sec:oblast}), because that comparison was made with the map. Every table states which grid it comes from.
+
+\subsection{Weighted access index}
+To count facility size and crowding, we use the enhanced two-step floating catchment area method \citep[E2SFCA;][]{luo2009} with a Gaussian distance decay \citep{dai2010}. Facilities in the same grid cell are pooled, and the supply $S_j$ of a cell is the sum of the type weights of its facilities. With travel time $t_{ij}$ between population cell $i$ (population $P_i$) and facility cell $j$, and a catchment of $d_0=60$ minutes,
+\begin{equation}
+G(t)=\frac{e^{-\frac12(t/d_0)^2}-e^{-\frac12}}{1-e^{-\frac12}}\quad (t\le d_0),\qquad G(t)=0\quad (t>d_0),
+\end{equation}
+\begin{equation}
+R_j=\frac{S_j}{\sum_k P_k\,G(t_{kj})},\qquad A_i=10^4\sum_j R_j\,G(t_{ij}).
+\end{equation}
+Each facility's supply is thus shared among all people within a 60-minute drive, closer people counting more, and each place adds up the shares of all facilities within 60 minutes. $A_i$ is in weighted service units per 10\,000 people and is shown relative to the national average ($5.9$ units per 10\,000 people), so that 100\,\% is an average share.
+
+\subsection{Oblast-level analysis with the web map}\label{sec:oblast}
+The analysis was carried out separately for the seven oblasts (Batken, Chui, Issyk-Kul, Jalal-Abad, Naryn, Osh and Talas) and the two cities of republican significance, Bishkek and Osh, using one protocol for all. Thresholds follow the map: 60 and 120 minutes for hospitals, 30 and 60 minutes for primary care. For an oblast $o$ with grid cells $i$, population $P_i$ and travel time $T_i$ to the nearest hospital, the coverage at threshold $t$ is
+\begin{equation}
+C_o(t)=\frac{\sum_{i\in o,\;T_i\le t}P_i}{\sum_{i\in o}P_i}\times 100\%.
+\end{equation}
+For each unit we recorded the population, the number of hospitals and hospitals per 100\,000 inhabitants, the median travel time, coverage at 60 minutes in summer and winter, the winter sensitivity $\Delta_o = C_o^{\text{summer}}(60)-C_o^{\text{winter}}(60)$ in percentage points, and the numbers of people beyond 120 and 180 minutes in summer and winter. The oblast figures in Section~\ref{sec:results} were recomputed from the exported web-map grids, which the map displays. Because that grid is optimistic (Section~\ref{sec:model}), they are slightly better than the 500~m values of the district report cards: coverage within 60 minutes is up to 2.6 percentage points higher (Talas) and the median time up to 3 minutes shorter; Table~\ref{tab:coverage} shows both. District report cards of the notebook add the weighted access index, coverage within 30 minutes of primary care, and a district rank (the mean of three percentile ranks: weighted access, share within 1 hour of a hospital, share within 30 minutes of primary care). Based on hospital access in summer and winter, units were grouped as \emph{well served}, \emph{served in summer but sensitive to winter or local conditions}, or \emph{persistently underserved pockets}.
+
+\subsection{Candidate sites}
+Candidate sites were chosen by greedy maximal coverage \citep{church1974} on the road-and-terrain graph of the 500~m grid. Candidates are all towns and villages with no facility of that type within 30 minutes (377 for hospitals, 387 for primary care). Each candidate is scored by the number of people who could reach it within the standard, 60 minutes for a hospital and 30 minutes for primary care; the best candidate is chosen, its people are marked as covered, and the step is repeated, so each pick adds only people that earlier picks did not already reach and the gains of successive picks can be added up. Greedy selection is a heuristic, not an exact solution of the maximal covering problem, but because coverage has diminishing returns it is guaranteed to reach at least $1-1/e\approx63\,\%$ of the best possible coverage with the same number of sites \citep{nemhauser1978}. Up to ten sites per type were chosen, and travel times were then recomputed with the new sites to compare coverage, people still far away, median time and inequality, measured by the Gini coefficient of population-weighted travel time,
+\begin{equation}
+G_T=\frac{\sum_i\sum_j P_iP_j\,\lvert T_i-T_j\rvert}{2\bigl(\sum_i P_i\bigr)^2\,\bar T},
+\end{equation}
+where $\bar T$ is the population-weighted mean travel time. On the map the sites are labelled H1--H10 (hospitals) and P1--P10 (primary care) in order of selection.
+
+\subsection{Validation and sensitivity}
+The summer model was compared with the OSRM road router \citep{osrm,luxen2011} on 30 settlement-to-facility trips, from short valley trips to long mountain ones; OSRM times were fetched in advance and stored in \texttt{validation\_routes.csv}. OSRM ignores the walk from a house to the road and assumes free-flowing traffic, so small differences are expected. Sensitivity was tested by multiplying all speeds by 0.8 and 1.2, by using alternative type weights (5/3/2/1/0.5) and 30- and 120-minute catchments for the weighted index, and by moving the snow line to 2\,000 and 3\,000~m.
+
+\subsection{Ethics}
+The study uses only open, aggregated data and no personal information. Data licences (for example, OpenStreetMap attribution) are respected, and results are presented as estimates, not official figures.
+
+% ------------------------- 4 Validation -------------------------
+\section{Validation and Sensitivity}\label{sec:validation}
+
+\subsection{Agreement with the OSRM router}
+On the 30 validation trips the model agrees closely with OSRM (Figure~\ref{fig:validation}): the correlation of travel times is 0.98, and the median error is 11\,\%. The model is within $\pm$25\,\% of OSRM for 67\,\% of the trips and for 85\,\% of the 20 trips longer than 20 minutes; on short trips a few minutes is a large percentage. The median ratio of model to OSRM time is 0.95, so the model is slightly faster on typical trips, and coverage figures may be slightly optimistic. The largest deviations are on a few trips, for example Kyzyl-Tuu (17.3 against 9.2 minutes) and Munduz (72.7 against 45.3 minutes), where the model is slower, and Boru-Bash (7.9 against 17.8 minutes), where it is faster.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/validation.png}
+\caption{Model travel time against the OSRM road router for 30 settlement-to-facility trips (500~m grid, summer). The dashed line is perfect agreement; the shaded band is $\pm$25\,\%.}
+\label{fig:validation}
+\end{figure}
+
+\subsection{Sensitivity}
+Multiplying all speeds by 0.8 or 1.2 moves the share of people within 60 minutes of a hospital between 95.7\,\% and 98.2\,\% (97.4\,\% in the base run), and the median time between 6 and 4 minutes (5 in the base run). The district ranking by weighted access is stable: its rank correlation with the base ranking is 0.98 for alternative weights, 0.87 for a 30-minute catchment and 0.81 for a 120-minute catchment, and the five lowest-access districts stay the same under alternative weights (5 of 5), and partly under other catchments (3 of 5 and 2 of 5). The snow line matters more for the winter tail: with the snow line at 2\,000, 2\,500 and 3\,000~m the number of people more than 1 hour from a hospital in winter is 247\,900, 191\,300 and 187\,300, against 185\,300 in summer, and the number more than 2 hours away is 82\,300, 52\,500 and 42\,700, against 40\,800 in summer.
+
+% ------------------------- 5 Results -------------------------
+\section{Results}\label{sec:results}
+
+\subsection{National picture}
+Two grids give different national totals, and both are reported (Table~\ref{tab:grids}). On the 500~m grid, half of the population reaches a hospital within 5 minutes, 88\,\% within 30 minutes, 97.4\,\% within 1 hour and 99.4\,\% within 2 hours; 185\,262 people (2.6\,\%) are more than 1 hour and 40\,819 more than 2 hours away (Figure~\ref{fig:timemap}). Primary care is closer than hospitals in the valleys (median 4 minutes), but 14\,\% of people need more than 30 minutes to reach a clinic or doctor, partly because OSM misses small rural posts; any facility is within 30 minutes for 93\,\%. The weighted index shows that 19\,\% of people get less than half of the national average share of care, and 105\,813 people have no facility at all within 60 minutes. On the $\approx$1~km web-map grid, used for the oblast results below, 98.2\,\% of the population lives within 60 minutes of a hospital, and $\approx$127\,600 people are farther.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/time_to_hospital.jpg}
+\caption{Driving time to the nearest hospital in summer (500~m grid), with the 185 hospitals of the cleaned facility layer. Sources: OpenStreetMap contributors (ODbL), OCHA COD-AB, WorldPop 2025, USGS GMTED2010, Natural Earth.}
+\label{fig:timemap}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{National coverage on the two grids (summer driving, nearest hospital). The 500~m grid is the reference model; the $\approx$1~km grid is the export used by the web map and for the oblast results. The web-map grid is optimistic because each of its cells takes the highest speed of the 500~m cells inside it (Section~\ref{sec:model}).}
+\label{tab:grids}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{National indicator} & \textbf{500 m grid} & \textbf{$\approx$1 km web-map grid}\\
+\midrule
+Population within 60 minutes & 97.4\,\% & 98.2\,\%\\
+People beyond 60 minutes & 185\,262 & $\approx$127\,600\\
+People beyond 120 minutes & 40\,819 & $\approx$28\,200\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results by oblast}
+Table~\ref{tab:supply} reports supply and median travel time, Table~\ref{tab:coverage} coverage within 60 minutes in both seasons, and Table~\ref{tab:tail} the long tail of travel times. Both grids locate the tail in the same place: Jalal-Abad holds about two thirds of the people beyond 120 minutes on the web-map grid (19\,010 of 28\,206) and about 60\,\% on the 500~m grid, where 1.9\,\% of its 1.34 million people are beyond 120 minutes (Table~\ref{tab:coverage}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Population, hospitals and median travel time to the nearest hospital by oblast (summer driving, web-map grid). Hospital counts are those of the open facility layer (Section~\ref{sec:data}).}
+\label{tab:supply}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Oblast} & \textbf{Population} & \textbf{Hospitals} & \textbf{Hosp.\ per 100\,000} & \textbf{Median time, min}\\
+\midrule
+Batken & 540\,138 & 15 & 2.8 & 8\\
+Chui & 1\,278\,573 & 31 & 2.4 & 5\\
+Issyk-Kul & 557\,966 & 9 & 1.6 & 13\\
+Jalal-Abad & 1\,327\,729 & 29 & 2.2 & 6\\
+Naryn & 320\,047 & 21 & 6.6 & 8\\
+Osh & 1\,712\,960 & 35 & 2.0 & 5\\
+Talas & 282\,508 & 6 & 2.1 & 15\\
+Bishkek (city) & 991\,521 & 20 & 2.0 & 1\\
+Osh (city) & 167\,032 & 19 & 11.4 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Coverage within 60 minutes of a hospital in summer and winter on the web-map grid, winter sensitivity $\Delta_o$, and, for comparison, summer coverage on the 500~m grid within 60 and 120 minutes. The 500~m values are lower by up to 2.6 percentage points, but the two grids give the same ordering at the extremes, with Jalal-Abad lowest and the two cities highest.}
+\label{tab:coverage}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Web-map grid}} & \multicolumn{2}{c}{\textbf{500 m grid, summer}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+\textbf{Oblast} & \textbf{$C_o(60)$ summer, \%} & \textbf{$C_o(60)$ winter, \%} & \textbf{$\Delta_o$, p.p.} & \textbf{$\le$ 60 min, \%} & \textbf{$\le$ 120 min, \%}\\
+\midrule
+Batken & 99.1 & 99.1 & 0.00 & 97.7 & 99.7\\
+Chui & 99.4 & 99.4 & 0.02 & 99.2 & 100.0\\
+Issyk-Kul & 99.1 & 99.1 & 0.05 & 98.3 & 99.6\\
+Jalal-Abad & 94.6 & 94.6 & 0.00 & 92.7 & 98.1\\
+Naryn & 97.0 & 96.7 & 0.36 & 95.4 & 99.1\\
+Osh & 98.6 & 98.3 & 0.24 & 98.2 & 99.6\\
+Talas & 98.7 & 98.7 & 0.00 & 96.1 & 99.7\\
+Bishkek (city) & 100.0 & 100.0 & 0.00 & 100.0 & 100.0\\
+Osh (city) & 100.0 & 100.0 & 0.00 & 100.0 & 100.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{People beyond 120 and 180 minutes of a hospital by driving, in summer and winter (web-map grid). Totals are computed before rounding. A further 29\,432 people live in border cells that the boundary data assign to no district; they are not in any unit, so the national figures on this grid are slightly higher (for example 28\,247 beyond 120 minutes in summer).}
+\label{tab:tail}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Oblast} & \multicolumn{2}{c}{\textbf{Beyond 120 min}} & \multicolumn{2}{c}{\textbf{Beyond 180 min}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & \textbf{summer} & \textbf{winter} & \textbf{summer} & \textbf{winter}\\
+\midrule
+Batken & 1\,002 & 1\,165 & 450 & 634\\
+Chui & 453 & 528 & 235 & 351\\
+Issyk-Kul & 1\,634 & 1\,773 & 897 & 1\,649\\
+Jalal-Abad & 19\,010 & 21\,777 & 2\,533 & 19\,762\\
+Naryn & 1\,686 & 4\,742 & 749 & 3\,893\\
+Osh & 3\,765 & 10\,810 & 1\,199 & 5\,604\\
+Talas & 656 & 683 & 215 & 249\\
+Bishkek (city) & 0 & 0 & 0 & 0\\
+Osh (city) & 0 & 0 & 0 & 0\\
+\midrule
+\textbf{Nine units} & \textbf{28\,206} & \textbf{41\,479} & \textbf{6\,277} & \textbf{32\,142}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:longtail} shows how concentrated the summer long tail is.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/longtail.png}
+\caption{People more than 120 minutes from a hospital by summer driving, by oblast, on the web-map grid (share of the oblast population in brackets).}
+\label{fig:longtail}
+\end{figure}
+
+Hospital coverage does not tell the whole story. Table~\ref{tab:nb} adds the notebook indicators for primary care and for the weighted access index.
+
+\begin{table}[ht]
+\centering\small
+\caption{Notebook indicators by oblast (500~m grid, summer), sorted by weighted access index; the average is 5.9 weighted service units per 10\,000 people. ``Districts in bottom 10'' counts districts among the ten lowest-ranked of 54.}
+\label{tab:nb}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Oblast} & \textbf{Primary care} & \textbf{Hospital} & \textbf{Weighted access,} & \textbf{Districts in}\\
+ & $\le$ 30 min, \% & $\le$ 60 min, \% & \% of average & \textbf{bottom 10}\\
+\midrule
+Talas & 49.9 & 96.1 & 65.3 & 2\\
+Jalal-Abad & 77.9 & 92.7 & 66.0 & 4\\
+Batken & 72.0 & 97.7 & 68.2 & 1\\
+Osh & 91.2 & 98.2 & 74.5 & 2\\
+Issyk-Kul & 91.0 & 98.3 & 86.6 & 0\\
+Osh (city) & 100.0 & 100.0 & 110.1 & 0\\
+Chui & 96.2 & 99.2 & 127.1 & 0\\
+Bishkek (city) & 100.0 & 100.0 & 163.4 & 0\\
+Naryn & 49.9 & 95.4 & 173.7 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Naryn shows why one indicator is not enough: it has the highest weighted access, because it has the most facilities per capita among the oblasts, but only half of its people live within 30 minutes of primary care. Talas has the lowest weighted access and also only half of its people within 30 minutes of primary care. Across the country the worst-ranked districts are Aksy, Chon-Alai, Chatkal, Kara-Buura and Toguz-Toro; on average 39\,\% of their people are more than 1 hour from a hospital and their weighted access is 38\,\% of the average. For Toguz-Toro and Chatkal this ranking is partly an effect of the hospitals missing from the open data (Section~\ref{sec:data}).
+
+\subsection{Grouping of oblasts}
+The grouping is based on hospital access in summer and winter (Tables~\ref{tab:coverage} and~\ref{tab:tail}); primary care is noted where it changes the picture.
+\paragraph{Well served.} Bishkek, Osh city and Chui combine high 60-minute coverage, a small long tail, little change in winter and good primary care. Batken, Talas and most of Issyk-Kul (the shore and main valleys) are equally well served by hospitals, but primary care is weaker there: only half of the population of Talas and 72\,\% of that of Batken live within 30 minutes of a clinic or doctor, and Talas has the lowest weighted access of all units (Table~\ref{tab:nb}).
+\paragraph{Served in summer, sensitive to winter or local conditions.} Naryn and Osh oblast (Chon-Alai and Alai) have a small summer tail that nearly triples beyond 120 minutes in winter (Table~\ref{tab:tail}). Issyk-Kul belongs here in part: its tail beyond 180 minutes nearly doubles in winter, from 897 to 1\,649 people, mostly in highland side valleys.
+\paragraph{Persistently underserved pockets.} Jalal-Abad (Chatkal, Toguz-Toro and Toktogul) holds the majority of the national long tail, with about 19 thousand of the 28 thousand people beyond 120 minutes in summer on the web-map grid, roughly two thirds. Secondary concentrations are in the Naryn highlands, Chon-Alai, Kara-Buura and a few other remote valleys.
+
+\subsection{Oblast profiles}
+\paragraph{Batken.} Southwestern periphery: Fergana rim, high mountains and exclaves. Hospital access is excellent (median 8 minutes, 99.1\,\% within 60 minutes); the few people beyond 120 minutes live in the most remote high valleys, for example parts of Batken district. Site H7 (Ravat) would bring several thousand more people within 60 minutes, and primary-care site P2 (Internatsional, Leilek) is among the top three primary-care sites. OSM may under-map small rural posts, and border-crossing options are excluded.
+\paragraph{Chui.} Northern plains and foothills with high population density and a good road network. Access is among the best (median 5 minutes, 99.4\,\%) and the long tail is virtually absent; a minor residual is in Jaiyl (Suusamyr valley), where site H8 (Suusamyr) is recommended. Data quality in the valley is high.
+\paragraph{Issyk-Kul.} Large lake basin ringed by high ranges, with only 9 hospitals in the open layer, the lowest density among the large oblasts (1.6 per 100\,000); part of the reason is that Jeti-Oguz district has no hospital in the layer (Section~\ref{sec:data}). Access is strong on the shore and main roads (median 13 minutes, 99.1\,\%); a small residual remains in highland side valleys such as Jeti-Oguz. The recommended focus is primary-care densification, as hospital gaps are secondary. Tourism-related facilities may be seasonal.
+\paragraph{Jalal-Abad.} Large and diverse: Fergana plains and deep mountain valleys. Access is good on the plains (median 6 minutes), but the oblast has the worst long tail in the country: about 19 thousand people beyond 120 minutes and 2\,533 beyond 180 minutes in summer, almost entirely in Chatkal, Toguz-Toro and parts of Toktogul and Aksy. In winter the number beyond 180 minutes rises to 19\,762. In the open data Toguz-Toro has no hospital at all, so about 0\,\% of its population is within 60 minutes; in reality its centre Kazarman has a hospital, so this figure shows the data gap rather than the real situation. Chatkal (about 43\,\% within 60 minutes, 500~m grid) is affected in the same way by the missing hospital of Kanysh-Kiya. Toktogul has about 81\,\%, and Bazar-Korgon has smaller pockets. The highest-gain sites are H1 Kazarman and H2 Kanysh-Kiya, which mark the missing hospitals (Section~\ref{sec:sites}), followed by H3 Zhar-Tash, H4 Charbak and H10 Ak-Sai and primary-care sites in the same valleys. OSM completeness is lower in remote valleys.
+\paragraph{Naryn.} High and sparsely populated central mountains with 21 hospitals, the highest density per capita among the oblasts (6.6 per 100\,000), reflecting dispersed settlement. Hospital access is solid (median 8 minutes, 97.0\,\%) with a small winter penalty ($\Delta_o\approx0.4$ p.p.), but the number of people beyond 120 minutes almost triples in winter, from 1\,686 to 4\,742. The residual beyond 120 minutes is mainly in Ak-Talaa, Kochkor and highland Naryn district. Primary-care sites (P3 Kok-Dzhar in Kochkor, P4 Kara-Suu in At-Bashy) give larger absolute gains than additional hospitals. At this elevation the winter rule is an upper-bound simplification.
+% The COD-AB boundary data spell the district "Ak-Bashy"; the official name is At-Bashy.
+\paragraph{Osh oblast.} Southern Fergana together with the high Alai and Chon-Alai mountains, with 35 hospitals. Access is very good in the lowlands (median 5 minutes, 98.6\,\%); the residual is concentrated in Chon-Alai (about 81\,\% within 60 minutes, 500~m grid), Alai and Kara-Kulja, and in winter the number of people beyond 120 minutes rises from 3\,765 to 10\,810. Recommended sites are H5 Sary-Mogol (Alai), H9 Kaying-Talaa (Kara-Kulja) and primary-care site P7 Jar Bashi (Chon-Alai). As in Batken, border and high-pass effects apply and small rural posts may be under-mapped.
+\paragraph{Talas.} Northwestern valley with surrounding ranges and only 6 hospitals in the open layer; two of its districts, Bakai-Ata and Manas, have none (Section~\ref{sec:data}). Hospital access is nevertheless good (median 15 minutes, the longest of the nine units, with 98.7\,\% within 60 minutes), and the residual is mainly in Kara-Buura district. Site H6 (Amanbaev) and primary-care site P1 (Kyzyl-Adyr), the first primary-care pick nationally, promise large gains. The small number of facilities makes the oblast sensitive to any single-site closure.
+\paragraph{Bishkek and Osh (cities).} Compact urban areas with dense facilities (20 and 19 hospitals; 11.4 per 100\,000 in Osh city). Median travel time is about 1 minute, coverage is 100\,\% in both seasons, and there are no material gaps.
+
+\subsection{Winter}
+Winter barely changes 60-minute coverage, but it changes the severity of the tail. On the web-map grid, the number of people beyond 120 minutes in the nine units rises from about 28\,200 to 41\,500 (+47\,\%), and the number beyond 180 minutes from about 6\,300 to 32\,100, more than five times (Table~\ref{tab:tail}). On the 500~m grid, 10\,316~km of unpaved roads above the snow line are closed and 1\,467~km of paved roads are slowed to half speed, yet no one is left without any winter route to a hospital. Nationally, 6\,010 more people are more than 1 hour and 11\,680 more are more than 2 hours from a hospital. Winter adds an hour or more to the hospital trip of about 35\,300 people (Figure~\ref{fig:winter}), most of them in Chatkal ($\approx$17\,600), Alai ($\approx$4\,500), Chon-Alai ($\approx$3\,500) and Kochkor ($\approx$2\,000); the share within 1 hour of a hospital drops most in Chon-Alai ($-5$~p.p.) and Alai ($-3$~p.p.). Two high villages show the extreme: Achyk Suu (3\,035~m) goes from 98 to 574 minutes and Lakol (2\,666~m) from 100 to 657 minutes, because under the scenario rule the first kilometres are walked through snow. In reality such roads are often kept open with difficulty, so these are upper bounds; the point is how fragile access is above the snow line.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/winter_extra_time.jpg}
+\caption{Extra driving time to a hospital in the winter scenario (500~m grid). Circles show the people whose trip gets at least 15 minutes longer, summed per 10~km block; colour gives the extra time. Dashed lines are roads closed in winter.}
+\label{fig:winter}
+\end{figure}
+
+\subsection{Terrain}
+Straight-line distance misleads. Below 1\,000~m a straight-line kilometre costs 1.4 minutes of travel and 0.2\,\% of people are more than 1 hour from a hospital; at 2\,000--3\,000~m it costs 1.7 minutes and 15.1\,\% of people are more than 1 hour away, and above 3\,000~m, 80.4\,\%. The trip is stretched most (population-weighted minutes per straight-line kilometre) in Toktogul (3.0), Ak-Talaa (2.8), At-Bashy (2.8), Chatkal (2.7) and Naryn (2.3). On the web-map grid, straight-line coverage within 60~km is essentially 100\,\% almost everywhere, so the residual gaps are created by terrain and roads, not by Euclidean distance.
+
+\subsection{Recommended sites}\label{sec:sites}
+Table~\ref{tab:sites} lists the ten hospital sites chosen by greedy maximal coverage, with the people newly brought within 60 minutes and the cumulative total; Figure~\ref{fig:sites} shows them on the map.
+
+\begin{table}[ht]
+\centering\small
+\caption{Hospital sites chosen by greedy maximal coverage (500~m grid, summer driving, 60-minute standard). Because each pick counts only people not yet covered, the cumulative column is a valid total.}
+\label{tab:sites}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+\textbf{Site} & \textbf{Settlement} & \textbf{District} & \textbf{Oblast} & \textbf{Newly $\le$ 60 min} & \textbf{Cumulative}\\
+\midrule
+H1 & Kazarman\textsuperscript{\textdagger} & Toguz-Toro & Jalal-Abad & 28\,290 & 28\,290\\
+H2 & Kanysh-Kiya\textsuperscript{\textdagger} & Chatkal & Jalal-Abad & 16\,460 & 44\,750\\
+H3 & Zhar-Tash & Toktogul & Jalal-Abad & 16\,170 & 60\,920\\
+H4 & Charbak & Bazar-Korgon & Jalal-Abad & 9\,130 & 70\,040\\
+H5 & Sary-Mogol & Alai & Osh & 8\,140 & 78\,190\\
+H6 & Amanbaev & Kara-Buura & Talas & 7\,020 & 85\,210\\
+H7 & Ravat & Batken & Batken & 5\,520 & 90\,720\\
+H8 & Suusamyr & Jaiyl & Chui & 4\,960 & 95\,680\\
+H9 & Kaying-Talaa & Kara-Kulja & Osh & 4\,610 & 100\,290\\
+H10 & Ak-Sai & Aksy & Jalal-Abad & 3\,720 & 104\,010\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+\textsuperscript{\textdagger}\,District centre whose existing hospital is missing from the open facility layer; kept as an illustration of the data gap (Section~\ref{sec:data}).
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/hospital_sites.jpg}
+\caption{The ten hospital sites (stars, numbered in order of selection) and the summer driving time to the nearest hospital once they are added (500~m grid). Map labels follow the OpenStreetMap spelling (Kan{\i}\c{s}-K{\i}ya = Kanysh-Kiya, \c{C}arbak = Charbak).}
+\label{fig:sites}
+\end{figure}
+
+The first site brings about 28\,290 people within an hour of a hospital and the tenth only about 3\,720 (Figure~\ref{fig:returns}). The first three sites alone add 60\,920 people, about one third of the 185\,262 people beyond 60 minutes in the baseline, and all ten cut that number from 185\,300 to 81\,300 (56\,\% fewer), raise coverage within 60 minutes from 97.43\,\% to 98.87\,\%, and lower the Gini coefficient of travel time only slightly, from 0.643 to 0.617, because most people already live close. For primary care, the first sites are P1 Kyzyl-Adyr (Kara-Buura, Talas), P2 Internatsional (Leilek, Batken), P3 Kok-Dzhar (Kochkor, Naryn), P4 Kara-Suu (At-Bashy, Naryn), P5 Chkalov (Bazar-Korgon), P6 Zhazy-Kechuu (Toktogul) and P7 Jar Bashi (Chon-Alai). The first three bring about 183\,900 people within 30 minutes of a clinic or doctor, and ten sites cut the number of people beyond 30 minutes from 999\,500 to 594\,800 (40\,\% fewer; Gini 0.691 to 0.658).
+
+\paragraph{Kazarman and Kanysh-Kiya: a data gap kept as an illustration.} The first two hospital picks are the centres of Toguz-Toro and Chatkal districts. Both towns have hospitals, but neither hospital is in the open facility layer (Section~\ref{sec:data}). We left the data unchanged on purpose. Without being told where the hospitals are, the method places its first two sites exactly where real district hospitals stand. This shows that the siting procedure finds sensible locations, and also that its output is only as good as the facility data: in a planning context these two picks mean ``put the existing hospital on the map'', not ``build a new one''. The other eight sites remain valid candidates. Because coverage gains can only shrink as more sites are added \citep{nemhauser1978}, their gains in Table~\ref{tab:sites}, which are counted after H1 and H2, are a lower bound: on their own the eight sites would bring at least 59\,260 people within 60 minutes (104\,010 $-$ 44\,750), and probably more, because part of the population they reach is already counted under H1 and H2. More generally, a suggested site can be a district centre that already has a hospital or clinic that OSM does not show; the top picks should therefore be checked against the official facility lists before any decision.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/returns_inequality.png}
+\caption{Left: people newly within the standard (60 minutes for a hospital, 30 minutes for primary care) as sites are added in order of benefit. Right: Lorenz curve of hospital travel time now and with the ten new hospital sites (500~m grid).}
+\label{fig:returns}
+\end{figure}
+
+\subsection{Cross-cutting observations}
+\begin{itemize}
+\item The national problem is highly concentrated: a handful of remote valleys (Chatkal, Toguz-Toro, Toktogul, Chon-Alai, Kara-Buura and selected Naryn highlands) account for nearly all people beyond 60--120 minutes, while plains and major valleys are already well served.
+\item Winter leaves 60-minute coverage almost unchanged but multiplies the number of people beyond 180 minutes, mostly in the same valleys whose only road crosses a high pass.
+\item The straight-line nearest facility is frequently not the fastest by road (ridges, passes, borders), so planning and referral should use the travel-time surface and not Euclidean distance.
+\item Besides putting the existing hospitals of Kazarman and Kanysh-Kiya on the map, the highest-return interventions are new hospitals in Toktogul (Zhar-Tash), Bazar-Korgon (Charbak) and Alai (Sary-Mogol), plus primary-care densification in Kara-Buura, Leilek, Kochkor and Chon-Alai. Gains diminish rapidly after the first five to seven well-placed facilities.
+\end{itemize}
+
+% ------------------------- 6 Discussion -------------------------
+\section{Discussion}\label{sec:discussion}
+The results refine the picture given by national reviews \citep{hsr2022,scoping2018}. Distance and uneven distribution matter, but at oblast scale hospital access is generally high: seven of nine units on the web-map grid and five on the 500~m grid have 60-minute coverage above 98\,\%. The remaining problem is not a general shortage of hospitals but a few isolated valleys, and it is invisible in oblast averages: Jalal-Abad has one of the larger hospital counts (29) and a median of 6 minutes, yet it holds about two thirds of the people beyond 120 minutes. Hospital density per capita is also a poor guide: Naryn has the highest density of the oblasts (6.6 per 100\,000) because settlement is dispersed, and it still has a long tail that triples in winter and only half of its people within 30 minutes of primary care. The winter results show that a single 60-minute coverage figure is not enough to judge seasonal risk; the tail beyond 120 and 180 minutes should be reported alongside it.
+
+Compared with the earlier spatial study, which was limited to Osh city \citep{teshebaeva2016}, the analysis covers the whole country and uses road-network time and terrain instead of distance. Its practical message is that a few well-placed facilities give much of the gain, with diminishing returns after the first five to seven. In Naryn primary-care sites bring larger absolute gains than extra hospitals, and for Issyk-Kul and Talas the recommended focus is primary care, which suggests that hospital siting and primary-care densification should be planned together. The Kazarman and Kanysh-Kiya example adds a second practical use of the model: when its first choices fall on district centres, the facility data are the first thing to check.
+
+\paragraph{Limitations.} Geographic access is not access to staffed, equipped and affordable care, so a nearby hospital without staff or equipment is counted as accessible \citep{penchansky1981,hsr2022}; no capacity, staffing or quality data were used, and facility type weights are proxies, although the district ranking is robust to alternative weights and catchments. The facility layer is incomplete \citep{haklay2010}: district hospitals are missing in at least Toguz-Toro and Chatkal and probably in Jeti-Oguz, Bakai-Ata and Manas, and OSM under-represents small rural primary-care posts, so true access in these places is better than modelled; the layer could not be checked systematically against an official registry. Modelled speeds ignore traffic, road condition and public transport; the winter mode is a scenario, not observed closures, and the number of people affected depends on the snow line. Validation used 30 trips, mostly in valleys, against OSRM, which is itself based on OSM roads and is therefore not independent of road-data errors; the model tends to be slightly faster than OSRM. Absolute figures depend on grid resolution: on the $\approx$1~km web-map grid each cell takes the highest speed of the 500~m cells inside it, so a road through part of a cell speeds up the whole cell; this grid gives 98.2\,\% of people within 60 minutes of a hospital against 97.4\,\% on the 500~m grid, about 28\,200 instead of 40\,800 people beyond 120 minutes, and oblast coverage up to 2.6 percentage points higher (Table~\ref{tab:coverage}). The 500~m values are the better estimate of levels; the ordering of oblasts and the location of the tail are the same on both grids. Gridded population is an estimate and may misplace people in small settlements, and a different population product could change the numbers \citep{hierink2022}.
+
+% ------------------------- 7 Conclusion -------------------------
+\section{Conclusion}\label{sec:conclusion}
+Hospital accessibility in Kyrgyzstan is high on average (97--98\,\% of people within 60 minutes, depending on grid resolution) but unequal: between about 28\,000 ($\approx$1~km web-map grid) and 41\,000 people (500~m grid) live more than 120 minutes from a hospital, mostly in a few valleys of Jalal-Abad, Naryn, Osh and Talas oblasts. Winter changes 60-minute coverage only slightly, but it raises the number of people beyond 180 minutes more than fivefold. The model agrees well with an independent road router, and its main conclusions do not depend on the exact speeds or weights. Ten hospital sites chosen by greedy maximal coverage would cut the number of people beyond 60 minutes by 56\,\%. The first two, Kazarman and Kanysh-Kiya, mark hospitals that exist but are missing from the open data; the other eight alone would bring at least 59\,000 people within an hour, and primary-care densification in a small number of valleys would add to this. The open map and notebook allow planners to repeat and extend the analysis; future work should add capacity and staffing data and check the OSM facility layer against the official facility lists \citep{facilitydata2025}, starting with the district centres identified here.
+
+\section*{Data and tool availability}
+All input layers are open and listed in Table~\ref{tab:data}, with their sources in the bibliography. The interactive web map is available at \url{https://med-fac-interactive-map.minbsanj900.workers.dev/}. The prepared input data are published on Kaggle as the dataset \texttt{sanjarmbv/med-fac-kg-ds}. The notebook \texttt{kg\_health\_access.ipynb} generates the district report cards, the exported web-map grids on which Section~\ref{sec:results} is based, and all maps and charts except Figure~\ref{fig:prototype} (a screenshot of the web map) and Figure~\ref{fig:longtail} (computed from the exported grids). \todo{Add the repository URL of the notebook and the web-map code; check that the Kaggle dataset is public.}
+
+\subsection*{Author contributions and use of AI tools}
+\todo{Contributions of each author; acknowledgement of the supervisor and department.} The web-map code and the notebook were written with the assistance of an AI model (Claude, Anthropic). \todo{Authors to confirm and adapt this statement to the journal's policy on AI-assisted work.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
