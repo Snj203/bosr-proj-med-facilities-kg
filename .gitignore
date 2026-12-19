@@ -1,8 +1,24 @@
-# Input data lives on Kaggle (sanjarmbv/med-fac-kg-ds); only its README is kept here
+# Input data lives on Kaggle (sanjarmbv/med-fac-kg-ds); only its README and our own
+# validation trips (cited in the paper) are kept here
 med/data/*
 !med/data/README.md
+!med/data/validation_routes_100.csv
 med/data.rar
 med/data_src/
 med/outputs/webmap_data.zip
+
+# Working notes and project plan (not part of the published code)
+med/cur.txt
+med/plan.txt
+med/planru.txt
+
+# LaTeX build files
+med/paper/*.aux
+med/paper/*.bbl
+med/paper/*.blg
+med/paper/*.log
+med/paper/*.out
+med/paper/*.synctex.gz
+
 .ipynb_checkpoints/
 __pycache__/

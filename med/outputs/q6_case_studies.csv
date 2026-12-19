@@ -1,8 +1,8 @@
 kind,settlement,district,oblast,people (est.),fastest hospital,fastest: straight km,fastest: road km,fastest: min,"highest point, m",nearest-by-line hospital,nearest: straight km,nearest: min by road,"weighted access, % of avg"
-good,Baetov,Ak-Tala,Naryn,6230.0,Районное больница хирургия,0.7,0.7,1.0,1960.0,Районное больница хирургия,0.7,1.0,352.0
-good,Keŋeş,Ysyk-Ata,Chui,4280.0,hospital (unnamed),11.5,12.5,13.0,750.0,hospital (unnamed),11.5,13.0,188.0
-bad,Aigyr-Zhal,Chatkal,Jalal-Abad,4280.0,Районная больница,55.2,117.7,145.0,2850.0,hospital (unnamed),51.7,174.0,0.0
+good,Baetov,Ak-Tala,Naryn,6230.0,Районное больница хирургия,0.7,0.7,1.0,1960.0,Районное больница хирургия,0.7,1.0,348.0
+good,Keŋeş,Ysyk-Ata,Chui,4280.0,hospital (unnamed),11.5,12.5,13.0,750.0,hospital (unnamed),11.5,13.0,186.0
 bad,Nura,Alai,Osh,780.0,Сопу-Коргон,52.9,121.7,122.0,3740.0,Сопу-Коргон,52.9,122.0,0.0
-terrain,Kara-Kabak,Chon-Alai,Osh,790.0,Д.Молдоболотов атындагы больница,82.0,89.6,79.0,2880.0,ЦГСЭН Ноокат,66.2,237.0,101.0
-terrain,Kyzyl-Ungkur,Bazar-Korgon,Jalal-Abad,860.0,hospital (unnamed),45.5,51.5,70.0,1310.0,hospital (unnamed),40.5,181.0,3.0
-border,Kiçi-Aydarken,Kadamjai,Batken,2460.0,hospital (unnamed),30.9,34.8,36.0,2170.0,Больница Таян,21.9,178.0,47.0
+bad,Toluk,Toktogul,Jalal-Abad,710.0,Райондук оорукана - Районная больница,55.1,69.9,134.0,2280.0,Райондук оорукана - Районная больница,55.1,134.0,0.0
+terrain,Kara-Kabak,Chon-Alai,Osh,790.0,Д.Молдоболотов атындагы больница,82.0,89.6,79.0,2880.0,ЦГСЭН Ноокат,66.2,237.0,100.0
+terrain,Kyzyl-Ungkur,Bazar-Korgon,Jalal-Abad,860.0,hospital (unnamed),45.5,51.5,70.0,1310.0,hospital (unnamed),40.5,181.0,2.0
+border,Kiçi-Aydarken,Kadamjai,Batken,2460.0,hospital (unnamed),30.9,34.8,36.0,2170.0,Больница Таян,21.9,178.0,46.0

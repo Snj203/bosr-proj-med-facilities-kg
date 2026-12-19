@@ -1,0 +1,4 @@
+hospital set,hospitals,summer <=60 %,summer <=120 %,winter <=120 %,people >60 summer,people >120 summer,people >120 winter
+All hospitals in the model,190,98.1,99.68,99.53,136600.0,23200.0,34000.0
+General hospitals (specialised ones excluded),141,97.37,99.67,99.52,189200.0,23800.0,34800.0
+Oblast / republican level only (checked by hand),12,70.11,87.2,86.47,2.1547e+06,922700.0,975300.0
