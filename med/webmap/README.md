@@ -16,6 +16,10 @@ webmap/
 The three `data/` files are written by section 11 of `kg_health_access.ipynb` (locally into `webmap/data/`;
 on Kaggle into `webmap_data.zip` in the notebook output). To update the map, replace the `data/` folder.
 
+The current `data/` matches the paper (revision 3): 1,476 facilities, including the five district hospitals
+missing from OpenStreetMap (Kazarman, Kanysh-Kiya, Kyzyl-Suu, Bakai-Ata, Semetey). The folder is ready to
+upload as is; after a redeploy, the screenshot used as Figure 1 of the paper can be retaken.
+
 ## Publish on Cloudflare Pages
 
 **Dashboard (no tools needed)**

@@ -1,0 +1,11 @@
+type,rank,settlement,district,oblast,people (est.),now: min to nearest hospital,people newly within 60 min,cumulative
+Hospital,1,Kazarman,Toguz-Toro,Jalal-Abad,11480.0,93.0,28290.0,28290.0
+Hospital,2,Kanış-Kıya,Chatkal,Jalal-Abad,3780.0,152.0,16460.0,44750.0
+Hospital,3,Zhar-Tash,Toktogul,Jalal-Abad,1590.0,68.0,16170.0,60920.0
+Hospital,4,Çarbak,Bazar-Korgon,Jalal-Abad,6350.0,46.0,9130.0,70040.0
+Hospital,5,Sary-Mogol,Alai,Osh,1470.0,89.0,8140.0,78190.0
+Hospital,6,Amanbaev,Kara-Buura,Talas,6920.0,40.0,7020.0,85210.0
+Hospital,7,Ravat,Batken,Batken,1450.0,55.0,5520.0,90720.0
+Hospital,8,Suusamyr,Jaiyl,Chui,1740.0,79.0,4960.0,95680.0
+Hospital,9,Kaying-Talaa,Kara-Kulja,Osh,270.0,116.0,4610.0,100290.0
+Hospital,10,Ak-Sai,Aksy,Jalal-Abad,1440.0,87.0,3720.0,104010.0

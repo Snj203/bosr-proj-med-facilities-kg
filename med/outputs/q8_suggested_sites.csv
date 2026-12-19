@@ -1,14 +1,14 @@
 type,rank,settlement,district,oblast,people (est.),now: min to nearest hospital,people newly within 60 min,cumulative,now: min to nearest primary care,people newly within 30 min
-Hospital,1,Kazarman,Toguz-Toro,Jalal-Abad,11480.0,93.0,28290.0,28290.0,,
-Hospital,2,Kanış-Kıya,Chatkal,Jalal-Abad,3780.0,152.0,16460.0,44750.0,,
-Hospital,3,Zhar-Tash,Toktogul,Jalal-Abad,1590.0,68.0,16170.0,60920.0,,
-Hospital,4,Çarbak,Bazar-Korgon,Jalal-Abad,6350.0,46.0,9130.0,70040.0,,
-Hospital,5,Sary-Mogol,Alai,Osh,1470.0,89.0,8140.0,78190.0,,
-Hospital,6,Amanbaev,Kara-Buura,Talas,6920.0,40.0,7020.0,85210.0,,
-Hospital,7,Ravat,Batken,Batken,1450.0,55.0,5520.0,90720.0,,
-Hospital,8,Suusamyr,Jaiyl,Chui,1740.0,79.0,4960.0,95680.0,,
-Hospital,9,Kaying-Talaa,Kara-Kulja,Osh,270.0,116.0,4610.0,100290.0,,
-Hospital,10,Ak-Sai,Aksy,Jalal-Abad,1440.0,87.0,3720.0,104010.0,,
+Hospital,1,Zhar-Tash,Toktogul,Jalal-Abad,1590.0,68.0,16170.0,16170.0,,
+Hospital,2,Çarbak,Bazar-Korgon,Jalal-Abad,6350.0,46.0,9130.0,25290.0,,
+Hospital,3,Sary-Mogol,Alai,Osh,1470.0,89.0,8140.0,33440.0,,
+Hospital,4,Amanbaev,Kara-Buura,Talas,6920.0,40.0,7020.0,40450.0,,
+Hospital,5,Ravat,Batken,Batken,1450.0,55.0,5520.0,45970.0,,
+Hospital,6,Suusamyr,Jaiyl,Chui,1740.0,79.0,4960.0,50930.0,,
+Hospital,7,Kaying-Talaa,Kara-Kulja,Osh,270.0,116.0,4610.0,55540.0,,
+Hospital,8,Ak-Sai,Aksy,Jalal-Abad,1440.0,87.0,3720.0,59260.0,,
+Hospital,9,Talaa,Kara-Suu,Osh,430.0,67.0,3400.0,62660.0,,
+Hospital,10,Kara-Zhygach,Aksy,Jalal-Abad,3020.0,35.0,3040.0,65690.0,,
 Primary care,1,Kyzyl-Adyr,Kara-Buura,Talas,14730.0,,,73020.0,53.0,73020.0
 Primary care,2,Internatsional,Leilek,Batken,7720.0,,,129320.0,40.0,56300.0
 Primary care,3,Kok-Dzhar,Kochokor,Naryn,2800.0,,,183870.0,62.0,54560.0
