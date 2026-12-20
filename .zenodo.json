@@ -1,0 +1,15 @@
+{
+  "title": "Healthcare access in Kyrgyzstan: travel-time model, analysis notebook and web map (code and data for \"Mapping Healthcare Accessibility in Kyrgyzstan\")",
+  "upload_type": "software",
+  "description": "<p>Code, result tables and interactive web map for the paper <em>Mapping Healthcare Accessibility in Kyrgyzstan: Travel Time to Hospitals by Oblast and Recommended Sites for New Facilities</em>. The notebook <code>med/kg_health_access.ipynb</code> builds a least-cost travel-time model on a 500 m grid (OpenStreetMap, WorldPop 2025, GMTED2010), computes hospital coverage in summer and in a winter scenario by oblast and district, the E2SFCA access index and greedy maximal-coverage siting. The scripts <code>make_validation_routes.py</code> and <code>compare_weiss.py</code> produce the OSRM validation trips and the comparison with Weiss et al. (2020). Input layers are on Kaggle (sanjarmbv/med-fac-kg-ds); see <code>med/data/README.md</code> for sources and licences. Live web map: https://med-fac-interactive-map.minbsanj900.workers.dev/</p>",
+  "creators": [
+    {"name": "Akbekov, Nursultan", "affiliation": "Ala-Too International University", "orcid": "0009-0006-1771-7237"},
+    {"name": "Minbaev, Sanzhar", "affiliation": "Ala-Too International University", "orcid": "0009-0006-1622-3876"},
+    {"name": "Gaso, Mekia Shigute", "affiliation": "Ala-Too International University", "orcid": "0009-0000-1748-4927"}
+  ],
+  "license": "MIT",
+  "keywords": ["geographic accessibility", "travel time", "hospitals", "Kyrgyzstan", "winter", "maximal covering location", "E2SFCA", "OpenStreetMap"],
+  "related_identifiers": [
+    {"identifier": "https://med-fac-interactive-map.minbsanj900.workers.dev/", "relation": "isSupplementedBy", "resource_type": "other"}
+  ]
+}
